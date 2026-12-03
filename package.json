@@ -1,6 +1,6 @@
 {
   "name": "red-mercury",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Red Mercury - Enterprise Security & Automated Fix Verification Engine",
   "main": "electron/main.cjs",
   "author": "Xerova Digital Solutions",
