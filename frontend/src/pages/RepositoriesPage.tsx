@@ -20,21 +20,15 @@ import {
   Loader2,
   CheckCircle2,
   FileCode,
-  Sliders,
-  ChevronUp,
-  ChevronDown,
   Sparkles,
   Wrench,
   Check,
   Bug,
   Code,
-  ExternalLink,
   ShieldAlert,
-  Info,
   Key,
   Package,
   Zap,
-  SlidersHorizontal,
 } from 'lucide-react';
 import {
   api,
@@ -45,12 +39,9 @@ import {
 } from '../services/api';
 import { Repository, RepoHealth } from '../types';
 import {
-  ScanStatusIndicator,
   LoadingState,
   ErrorMessage,
   EmptyState,
-  TestSelector,
-  SeverityBadge,
   DEFAULT_FALLBACK_TOOLS,
 } from '../components/common';
 import { ScanModal } from '../components/modals/ScanModal';
@@ -82,7 +73,6 @@ export const RepositoriesPage: React.FC = () => {
   const [newRepoBranch, setNewRepoBranch] = useState('main');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [registerError, setRegisterError] = useState<string | null>(null);
-  const [uploadSuccessMsg, setUploadSuccessMsg] = useState<string | null>(null);
   const [isDragOver, setIsDragOver] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -104,7 +94,6 @@ export const RepositoriesPage: React.FC = () => {
 
   // Security test selection state
   const [scannerTools, setScannerTools] = useState<ScannerToolInfo[]>(DEFAULT_FALLBACK_TOOLS);
-  const [isLoadingTools, setIsLoadingTools] = useState(false);
   const [selectedIngestTools, setSelectedIngestTools] = useState<string[]>([
     'bandit',
     'injection_scanner',
@@ -114,8 +103,6 @@ export const RepositoriesPage: React.FC = () => {
     'pip_audit',
     'trivy_sca',
   ]);
-  const [isCustomizingTests, setIsCustomizingTests] = useState(false);
-  const [showAdvancedTools, setShowAdvancedTools] = useState(false);
 
   const friendlyScanModules = [
     {
@@ -193,7 +180,6 @@ export const RepositoriesPage: React.FC = () => {
   };
 
   const loadScannerTools = async () => {
-    setIsLoadingTools(true);
     try {
       const tools = await api.getScannerTools();
       const toolList = Array.isArray(tools) ? tools : [];
@@ -203,8 +189,6 @@ export const RepositoriesPage: React.FC = () => {
       setSelectedIngestTools(defaults.length > 0 ? defaults : available);
     } catch (err) {
       console.error('Failed to load scanner tools:', err);
-    } finally {
-      setIsLoadingTools(false);
     }
   };
 
@@ -276,7 +260,6 @@ export const RepositoriesPage: React.FC = () => {
     setNewRepoUrl('');
     setNewRepoBranch('main');
     setRegisterError(null);
-    setUploadSuccessMsg(null);
     setIsDragOver(false);
     setWizardStep('upload');
     setAnalyzedRepo(null);
@@ -285,7 +268,6 @@ export const RepositoriesPage: React.FC = () => {
     setFixingStates({});
     setIsAllFixed(false);
     setFixingSummary(null);
-    setShowAdvancedTools(false);
     setSelectedIngestTools([
       'bandit',
       'injection_scanner',
@@ -295,7 +277,6 @@ export const RepositoriesPage: React.FC = () => {
       'pip_audit',
       'trivy_sca',
     ]);
-    setIsCustomizingTests(false);
   };
 
   const handleBrowseLocalFolder = async () => {
@@ -332,7 +313,6 @@ export const RepositoriesPage: React.FC = () => {
     e.preventDefault();
     setIsSubmitting(true);
     setRegisterError(null);
-    setUploadSuccessMsg(null);
 
     try {
       let created: ApiRepository | null = null;

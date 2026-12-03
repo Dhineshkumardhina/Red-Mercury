@@ -220,7 +220,9 @@ jobs:
         run: |
           # Note: CVE-2026-132276 affects wcmatch~=8.5.1 which is strictly upper-bounded (<9.0) by upstream semgrep;
           # Red Mercury does not invoke wcmatch.globmatch/fnmatch on user filenames.
-          python -m pip_audit -r backend/requirements.txt --desc on --ignore-vuln CVE-2026-132276
+          # CVE-2026-59951, CVE-2026-116685, CVE-2026-116684, CVE-2026-116686, and CVE-2026-115563 affect mcp==1.29.0,
+          # which is strictly pinned by upstream semgrep; Red Mercury does not use semgrep's MCP server or client.
+          python -m pip_audit -r backend/requirements.txt --desc on --ignore-vuln CVE-2026-132276 --ignore-vuln CVE-2026-59951 --ignore-vuln CVE-2026-116685 --ignore-vuln CVE-2026-116684 --ignore-vuln CVE-2026-116686 --ignore-vuln CVE-2026-115563
 
       - name: "Run Frontend Dependency Vulnerability Audit"
         working-directory: frontend

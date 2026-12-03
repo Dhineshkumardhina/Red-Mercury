@@ -8,8 +8,6 @@ import {
   FileCode,
   Check,
   Shield,
-  Layers,
-  Sparkles,
 } from 'lucide-react';
 import { api, PatchValidationResponse, ApiVerificationRun, ApiFinding } from '../../services/api';
 

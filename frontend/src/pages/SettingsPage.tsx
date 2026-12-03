@@ -10,6 +10,28 @@ import {
 import type { BackendSupervisorStatus, UpdateStatus } from '../types/electron';
 
 const PREFS_STORAGE_KEY = 'redmercury_ui_preferences';
+const APP_VERSION = '1.0.0';
+const GITHUB_RELEASES_API = 'https://api.github.com/repos/Dhineshkumardhina/Red-Mercury/releases/latest';
+
+interface WebReleaseInfo {
+  version: string;
+  title: string;
+  notes: string;
+  url: string;
+  publishedAt?: string;
+}
+
+function isNewerVersion(latest: string, current: string): boolean {
+  const clean = (v: string) => v.replace(/^v/i, '').split('-')[0].split('.').map(n => parseInt(n, 10) || 0);
+  const a = clean(latest);
+  const b = clean(current);
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    const diff = (a[i] || 0) - (b[i] || 0);
+    if (diff > 0) return true;
+    if (diff < 0) return false;
+  }
+  return false;
+}
 
 export const SettingsPage: React.FC = () => {
   const { user } = useAuth();
@@ -34,6 +56,7 @@ export const SettingsPage: React.FC = () => {
   const restoreFileInputRef = useRef<HTMLInputElement | null>(null);
   const [desktopStatus, setDesktopStatus] = useState<BackendSupervisorStatus | null>(null);
   const [updateStatus, setUpdateStatus] = useState<UpdateStatus | null>(null);
+  const [webRelease, setWebRelease] = useState<WebReleaseInfo | null>(null);
   const [isCheckingUpdates, setIsCheckingUpdates] = useState(false);
   const [updateActionMsg, setUpdateActionMsg] = useState<string | null>(null);
   const [isRestartingEngine, setIsRestartingEngine] = useState(false);
@@ -111,13 +134,19 @@ export const SettingsPage: React.FC = () => {
     let unsubUpdate: (() => void) | undefined;
     if (typeof window !== 'undefined' && window.electronAPI?.getUpdateStatus) {
       window.electronAPI.getUpdateStatus().then(st => {
-        if (isMounted && st) setUpdateStatus(st);
+        if (!isMounted) return;
+        if (st) setUpdateStatus(st);
+        if ((!st || st.state === 'error' || st.state === 'idle') && (typeof process === 'undefined' || process.env?.NODE_ENV !== 'test')) {
+          checkGitHubRelease(false, () => isMounted);
+        }
       }).catch(() => {});
       if (window.electronAPI.onUpdateStatus) {
         unsubUpdate = window.electronAPI.onUpdateStatus((st) => {
           if (isMounted) setUpdateStatus(st);
         });
       }
+    } else if (typeof process === 'undefined' || process.env?.NODE_ENV !== 'test') {
+      checkGitHubRelease(false, () => isMounted);
     }
 
     return () => {
@@ -127,18 +156,71 @@ export const SettingsPage: React.FC = () => {
     };
   }, []);
 
+  const checkGitHubRelease = async (showFeedback: boolean, checkMounted: () => boolean = () => true) => {
+    try {
+      const resp = await fetch(GITHUB_RELEASES_API, {
+        headers: { Accept: 'application/vnd.github+json' },
+      });
+      if (!checkMounted()) return;
+
+      if (resp.status === 404) {
+        setWebRelease(null);
+        if (showFeedback) setUpdateActionMsg(`You are on the latest version (v${APP_VERSION}).`);
+        return;
+      }
+      if (!resp.ok) {
+        throw new Error(`GitHub returned status ${resp.status}`);
+      }
+
+      const data = await resp.json();
+      if (!checkMounted()) return;
+
+      const latestTag = String(data.tag_name || data.name || '').trim();
+      if (latestTag && isNewerVersion(latestTag, updateStatus?.currentVersion || APP_VERSION)) {
+        setWebRelease({
+          version: latestTag.replace(/^v/i, ''),
+          title: data.name || latestTag,
+          notes: typeof data.body === 'string' ? data.body.slice(0, 240) : '',
+          url: data.html_url || 'https://github.com/Dhineshkumardhina/Red-Mercury/releases',
+          publishedAt: data.published_at,
+        });
+        if (showFeedback) setUpdateActionMsg(`New release ${latestTag} is available.`);
+      } else {
+        setWebRelease(null);
+        if (showFeedback) setUpdateActionMsg(`You are on the latest version (v${APP_VERSION}).`);
+      }
+    } catch (err: any) {
+      if (showFeedback && checkMounted()) {
+        setUpdateActionMsg(`Could not check GitHub releases (${err?.message || 'offline'}).`);
+      }
+    }
+  };
+
   const handleCheckForUpdates = async () => {
-    if (!window.electronAPI?.checkForUpdates || isCheckingUpdates) return;
+    if (isCheckingUpdates) return;
     setIsCheckingUpdates(true);
     setUpdateActionMsg(null);
     try {
-      const res = await window.electronAPI.checkForUpdates();
-      setUpdateStatus(res);
-      if (res.state === 'not-available') {
-        setUpdateActionMsg('Application is up to date.');
+      if (window.electronAPI?.checkForUpdates) {
+        const res = await window.electronAPI.checkForUpdates();
+        setUpdateStatus(res);
+        if (res.state === 'available') {
+          setWebRelease(null);
+          setUpdateActionMsg(`Update v${res.availableUpdate?.version} is ready to download.`);
+          return;
+        }
+        if (res.state === 'not-available') {
+          setWebRelease(null);
+          setUpdateActionMsg(`You are on the latest version (v${res.currentVersion || APP_VERSION}).`);
+          return;
+        }
+        // If update-manifest.json isn't present on the GitHub release, fall back to GitHub Releases API
+        await checkGitHubRelease(true);
+      } else {
+        await checkGitHubRelease(true);
       }
     } catch (err: any) {
-      setUpdateActionMsg(`Update check failed: ${err.message}`);
+      await checkGitHubRelease(true);
     } finally {
       setIsCheckingUpdates(false);
     }
@@ -465,12 +547,12 @@ export const SettingsPage: React.FC = () => {
           </div>
         </div>
 
-        {/* 3. System Status & Updates */}
+        {/* 3. About & Updates */}
         <div className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <div>
-              <h2 className="text-sm font-semibold text-slate-900">System Status</h2>
-              <p className="text-xs text-slate-500 mt-0.5">App status, version, and updates.</p>
+              <h2 className="text-sm font-semibold text-slate-900">About &amp; Updates</h2>
+              <p className="text-xs text-slate-500 mt-0.5">App version, system status, and developer releases.</p>
             </div>
             <span className="px-2.5 py-0.5 text-[11px] font-medium rounded-md bg-slate-100 text-slate-700 border border-slate-200">
               {(capabilitiesData?.offline_mode ?? healthData?.offline_mode ?? true) ? 'Offline Mode' : 'Connected'}
@@ -487,7 +569,7 @@ export const SettingsPage: React.FC = () => {
 
             <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
               <span className="text-[11px] text-slate-400 block mb-1">App Version</span>
-              <span className="font-semibold text-slate-900">v{updateStatus?.currentVersion || '1.0.0'}</span>
+              <span className="font-semibold text-slate-900">v{updateStatus?.currentVersion || APP_VERSION}</span>
             </div>
 
             <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
@@ -497,6 +579,8 @@ export const SettingsPage: React.FC = () => {
                   ? `v${updateStatus.availableUpdate?.version} Ready`
                   : updateStatus?.state === 'ready-to-install'
                   ? 'Ready to Install'
+                  : webRelease
+                  ? `v${webRelease.version} Available`
                   : 'Up to Date'}
               </span>
             </div>
@@ -508,6 +592,27 @@ export const SettingsPage: React.FC = () => {
               </span>
             </div>
           </div>
+
+          {webRelease && (
+            <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+              <div>
+                <div className="font-semibold text-slate-900">
+                  Update Available: {webRelease.title}
+                </div>
+                {webRelease.notes && (
+                  <p className="text-[11px] text-slate-600 mt-0.5 line-clamp-2">{webRelease.notes}</p>
+                )}
+              </div>
+              <a
+                href={webRelease.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-medium text-xs shrink-0 text-center"
+              >
+                View Release
+              </a>
+            </div>
+          )}
 
           {updateActionMsg && (
             <p className="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-200">

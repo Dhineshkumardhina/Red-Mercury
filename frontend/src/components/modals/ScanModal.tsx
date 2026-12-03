@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Shield, X, AlertCircle, Folder, CheckCircle2, ShieldCheck, Play, Loader2 } from 'lucide-react';
+import { Shield, X, AlertCircle, Folder, CheckCircle2, Play, Loader2 } from 'lucide-react';
 import { api, ScannerToolInfo, ScanResultDetail, ApiRepository } from '../../services/api';
 import { TestSelector } from '../common/TestSelector';
 

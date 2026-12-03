@@ -11,9 +11,7 @@ import {
   Sparkles,
   Wrench,
   Check,
-  Bug,
   Code,
-  CheckCircle2,
 } from 'lucide-react';
 import { api } from '../services/api';
 import { Repository, SecurityFinding } from '../types';

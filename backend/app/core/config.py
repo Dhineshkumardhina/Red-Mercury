@@ -274,7 +274,7 @@ class Settings(BaseSettings):
         if self.REDMERCURY_DATA_DIR and str(self.REDMERCURY_DATA_DIR).strip():
             data_dir = Path(str(self.REDMERCURY_DATA_DIR).strip()).resolve()
             data_dir.mkdir(parents=True, exist_ok=True)
-            if self.DATABASE_URL == "sqlite:///./redmercury.db":
+            if self.DATABASE_URL in ("sqlite:///./redmercury.db", "sqlite:///./database/redmercury.db"):
                 db_path = (data_dir / "redmercury.db").as_posix()
                 self.DATABASE_URL = f"sqlite:///{db_path}"
             if self.WORKSPACE_ROOT == "data/workspaces":

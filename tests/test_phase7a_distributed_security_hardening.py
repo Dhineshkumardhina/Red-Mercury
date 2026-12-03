@@ -939,15 +939,24 @@ def test_phase7a_sec6_cicd_workflow_and_scoped_cve_verification():
     assert "--junitxml=.redmercury_artifacts/pytest-results.xml" in steps[pytest_idx]["run"]
     assert any(s.get("with", {}).get("path") == ".redmercury_artifacts/pytest-results.xml" for s in steps)
 
-    # 4. Scoped CVE exception audit: must only ignore CVE-2026-132276 and must not contain broad bypasses
+    # 4. Scoped CVE exception audit: must only ignore documented semgrep transitive CVEs and must not contain broad bypasses
     audit_job = jobs["security-audit-and-secret-scan"]
     audit_steps = audit_job["steps"]
     pip_audit_step = next(s for s in audit_steps if "pip_audit" in s.get("run", ""))
     pip_audit_cmd = pip_audit_step["run"]
     assert "python -m pip_audit -r backend/requirements.txt --desc on --ignore-vuln CVE-2026-132276" in pip_audit_cmd
+    for cve in (
+        "CVE-2026-132276",
+        "CVE-2026-59951",
+        "CVE-2026-116685",
+        "CVE-2026-116684",
+        "CVE-2026-116686",
+        "CVE-2026-115563",
+    ):
+        assert f"--ignore-vuln {cve}" in pip_audit_cmd
     assert "|| true" not in pip_audit_cmd
     assert "continue-on-error" not in pip_audit_step
-    assert pip_audit_cmd.count("--ignore-vuln") == 1
+    assert pip_audit_cmd.count("--ignore-vuln") == 6
 
     # 5. Gitleaks SHA-256 checksum verification
     gitleaks_step = next(s for s in audit_steps if "gitleaks.tar.gz" in s.get("run", ""))
