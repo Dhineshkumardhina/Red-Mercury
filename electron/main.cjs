@@ -281,7 +281,7 @@ function createSplashScreen() {
       <div class="spinner"></div>
       <div class="status-text" id="status">Initializing Security Engine...</div>
     </div>
-    <div class="version-tag">Version 1.0.0 Desktop • Xerova Digital Solutions</div>
+    <div class="version-tag">Version 0.0.1 Desktop • Xerova Digital Solutions</div>
   </body>
   </html>
   `;

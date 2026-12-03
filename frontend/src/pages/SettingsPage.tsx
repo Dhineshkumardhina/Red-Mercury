@@ -10,7 +10,7 @@ import {
 import type { BackendSupervisorStatus, UpdateStatus } from '../types/electron';
 
 const PREFS_STORAGE_KEY = 'redmercury_ui_preferences';
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '0.0.1';
 const GITHUB_RELEASES_API = 'https://api.github.com/repos/Dhineshkumardhina/Red-Mercury/releases/latest';
 
 interface WebReleaseInfo {
