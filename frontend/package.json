@@ -36,6 +36,7 @@
     "wrangler": "^4.166.0"
   },
   "overrides": {
-    "tinypool": "2.2.0"
+    "tinypool": "2.2.0",
+    "ws": "^8.23.1"
   }
 }
