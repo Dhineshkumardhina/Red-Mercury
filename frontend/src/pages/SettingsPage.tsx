@@ -555,7 +555,11 @@ export const SettingsPage: React.FC = () => {
               <p className="text-xs text-slate-500 mt-0.5">App version, system status, and developer releases.</p>
             </div>
             <span className="px-2.5 py-0.5 text-[11px] font-medium rounded-md bg-slate-100 text-slate-700 border border-slate-200">
-              {(capabilitiesData?.offline_mode ?? healthData?.offline_mode ?? true) ? 'Offline Mode' : 'Connected'}
+              {typeof navigator !== 'undefined' && !navigator.onLine
+                ? 'Offline'
+                : (capabilitiesData?.offline_mode ?? healthData?.offline_mode ?? true)
+                ? 'Local Engine'
+                : 'Connected'}
             </span>
           </div>
 
