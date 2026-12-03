@@ -98,7 +98,7 @@ export const CrashInspectorModal: React.FC<CrashInspectorModalProps> = ({
               </span>
               <span className="font-mono text-xs text-slate-400">Environment: Isolated Sandbox</span>
             </div>
-            <div className="p-4 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs space-y-1.5 overflow-x-auto max-h-56 shadow-inner">
+            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 font-mono text-xs space-y-1.5 overflow-x-auto max-h-56">
               {item.crashLogs && item.crashLogs.length > 0 ? (
                 item.crashLogs.map((log, idx) => (
                   <div
@@ -108,8 +108,8 @@ export const CrashInspectorModal: React.FC<CrashInspectorModalProps> = ({
                       log.includes('error') ||
                       log.includes('QUARANTINE') ||
                       log.includes('[ERROR]')
-                        ? 'text-rose-400 font-semibold'
-                        : 'text-slate-300'
+                        ? 'text-slate-900 font-semibold'
+                        : 'text-slate-700'
                     }`}
                   >
                     {log}

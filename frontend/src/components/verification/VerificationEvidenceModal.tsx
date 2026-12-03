@@ -327,8 +327,8 @@ export const VerificationEvidenceModal: React.FC<VerificationEvidenceModalProps>
 
           {/* Patch Diff Viewer */}
           {run.patch_diff && (
-            <div className="border border-slate-800 rounded-lg p-4 bg-slate-900 text-slate-100 font-mono text-xs space-y-2">
-              <div className="flex items-center justify-between text-slate-400 border-b border-slate-800 pb-2">
+            <div className="border border-slate-200 rounded-lg p-4 bg-slate-50 text-slate-900 font-mono text-xs space-y-2">
+              <div className="flex items-center justify-between text-slate-500 border-b border-slate-200 pb-2">
                 <span>Evaluated Unified Diff</span>
                 <span className="text-[11px]">Strict Sandbox Parser</span>
               </div>

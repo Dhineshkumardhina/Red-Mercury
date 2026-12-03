@@ -255,15 +255,15 @@ export const BeforeAfterComparisonView: React.FC<BeforeAfterComparisonViewProps>
 
       {/* 4. Unified Patch Diff */}
       {run.patch_diff && (
-        <div className="bg-slate-950 rounded-xl p-4 border border-slate-800 text-slate-100 font-mono text-xs space-y-2">
-          <div className="flex items-center justify-between text-slate-400 border-b border-slate-800 pb-2">
-            <span className="font-bold flex items-center gap-1.5">
-              <span className="material-symbols-outlined text-sm text-cyan-400">difference</span>
+        <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 text-slate-900 font-mono text-xs space-y-2">
+          <div className="flex items-center justify-between text-slate-500 border-b border-slate-200 pb-2">
+            <span className="font-semibold flex items-center gap-1.5 text-slate-800">
+              <span className="material-symbols-outlined text-sm text-slate-600">difference</span>
               Proposed Patch Unified Diff
             </span>
             <span className="text-[11px] text-slate-500">Atomic Isolated Worktree</span>
           </div>
-          <pre className="overflow-x-auto whitespace-pre p-2 leading-relaxed max-h-56 text-[11px] text-emerald-400">
+          <pre className="overflow-x-auto whitespace-pre p-2 leading-relaxed max-h-56 text-[11px] text-slate-900">
             {run.patch_diff}
           </pre>
         </div>

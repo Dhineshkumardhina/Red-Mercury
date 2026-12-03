@@ -531,12 +531,12 @@ export const RepositoryDetailPage: React.FC = () => {
 
                   {/* Vulnerable Code Excerpt Block */}
                   {finding.codeExcerpt && (
-                    <div className="p-2.5 rounded-lg bg-slate-950 border-l-4 border-rose-500 font-mono text-xs text-rose-200 overflow-x-auto">
-                      <div className="text-[10px] uppercase text-rose-400 font-sans font-bold tracking-wider mb-1 flex items-center gap-1">
+                    <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 font-mono text-xs text-slate-900 overflow-x-auto">
+                      <div className="text-[10px] uppercase text-slate-500 font-sans font-semibold tracking-wider mb-1 flex items-center gap-1">
                         <Code className="w-3 h-3" />
-                        <span>Vulnerable Code Excerpt ({finding.filePath}:{finding.line})</span>
+                        <span>Code Excerpt ({finding.filePath}:{finding.line})</span>
                       </div>
-                      <code className="text-rose-200 block whitespace-pre">
+                      <code className="text-slate-900 block whitespace-pre">
                         {finding.codeExcerpt}
                       </code>
                     </div>

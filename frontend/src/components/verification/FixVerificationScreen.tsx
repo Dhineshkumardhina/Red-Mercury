@@ -64,39 +64,35 @@ export const FixVerificationScreen: React.FC<FixVerificationScreenProps> = ({
       case 'VERIFIED_AGAINST_DEFINED_CHECKS':
       case 'verified':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">
-            <span className="material-symbols-outlined text-xs text-emerald-600">verified</span>
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-slate-900 text-white text-xs font-medium">
             Verified Safe
           </span>
         );
       case 'FAILED_VERIFICATION':
       case 'failed':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold">
-            <span className="material-symbols-outlined text-xs text-rose-600">cancel</span>
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-slate-200 text-slate-900 border border-slate-300 text-xs font-medium">
             Failed Checks
           </span>
         );
       case 'INCONCLUSIVE':
       case 'inconclusive':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold">
-            <span className="material-symbols-outlined text-xs text-amber-600">help_outline</span>
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 text-xs font-medium">
             Inconclusive
           </span>
         );
       case 'RUNNING':
       case 'running':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold">
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-800 border border-slate-200 text-xs font-medium">
+            <span className="w-1.5 h-1.5 rounded-full bg-slate-700 animate-pulse" />
             Running
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 text-xs font-medium">
-            <span className="material-symbols-outlined text-xs text-slate-500">hourglass_empty</span>
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200 text-xs font-medium">
             Pending
           </span>
         );
@@ -106,18 +102,18 @@ export const FixVerificationScreen: React.FC<FixVerificationScreenProps> = ({
   return (
     <div className="flex flex-col w-full pb-16 font-sans">
       {/* Header */}
-      <div className="px-4 lg:px-8 py-5 bg-white border-b border-slate-200">
+      <div className="px-6 lg:px-8 py-4 bg-white border-b border-slate-200">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2.5">
-              <h1 className="text-xl font-bold text-slate-900 tracking-tight">
+              <h1 className="text-lg font-semibold text-slate-900 tracking-tight">
                 Fix Verification
               </h1>
-              <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-200">
+              <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-medium border border-slate-200">
                 {stats.total} Runs
               </span>
             </div>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-xs text-slate-500 mt-0.5">
               Automated testing and scanner gate verification to ensure candidate patches safely eliminate vulnerabilities.
             </p>
           </div>
@@ -127,7 +123,7 @@ export const FixVerificationScreen: React.FC<FixVerificationScreenProps> = ({
               <button
                 type="button"
                 onClick={onOpenNewRunModal}
-                className="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-semibold shadow-2xs transition-colors flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer"
               >
                 <span className="material-symbols-outlined text-sm">play_arrow</span>
                 <span>Run Fix Verification</span>
@@ -136,84 +132,72 @@ export const FixVerificationScreen: React.FC<FixVerificationScreenProps> = ({
           </div>
         </div>
 
-        {/* Interactive KPI Summary Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
+        {/* Clean Monochromatic Summary Cards */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 mt-5">
           {/* Total Runs */}
           <button
             type="button"
             onClick={() => setActiveFilter('all')}
-            className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+            className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
               activeFilter === 'all'
-                ? 'bg-slate-50 border-slate-400 shadow-2xs ring-1 ring-slate-400'
+                ? 'bg-slate-50 border-slate-900 ring-1 ring-slate-900'
                 : 'bg-white border-slate-200 hover:border-slate-300'
             }`}
           >
-            <div className="flex items-center justify-between text-xs text-slate-500 mb-1 font-medium">
-              <span>Total Runs</span>
-              <span className="material-symbols-outlined text-base text-slate-400">fact_check</span>
-            </div>
-            <div className="text-xl font-bold text-slate-900">{stats.total}</div>
-            <div className="text-[11px] text-slate-400 mt-0.5">Isolated test runs</div>
+            <div className="text-xs text-slate-500 font-medium">Total Runs</div>
+            <div className="text-2xl font-bold text-slate-900 mt-1">{stats.total}</div>
+            <div className="text-[11px] text-slate-400 mt-0.5">All fix tests</div>
           </button>
 
           {/* Verified Safe */}
           <button
             type="button"
             onClick={() => setActiveFilter('VERIFIED_AGAINST_DEFINED_CHECKS')}
-            className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+            className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
               activeFilter === 'VERIFIED_AGAINST_DEFINED_CHECKS'
-                ? 'bg-emerald-50/60 border-emerald-400 shadow-2xs ring-1 ring-emerald-400'
-                : 'bg-white border-slate-200 hover:border-emerald-200'
+                ? 'bg-slate-50 border-slate-900 ring-1 ring-slate-900'
+                : 'bg-white border-slate-200 hover:border-slate-300'
             }`}
           >
-            <div className="flex items-center justify-between text-xs text-emerald-700 mb-1 font-medium">
-              <span>Verified Safe</span>
-              <span className="material-symbols-outlined text-base text-emerald-600">verified</span>
-            </div>
-            <div className="text-xl font-bold text-emerald-700">{stats.verified}</div>
-            <div className="text-[11px] text-slate-400 mt-0.5">Passed scanner &amp; tests</div>
+            <div className="text-xs text-slate-500 font-medium">Verified Safe</div>
+            <div className="text-2xl font-bold text-slate-900 mt-1">{stats.verified}</div>
+            <div className="text-[11px] text-slate-400 mt-0.5">Passed all checks</div>
           </button>
 
           {/* Failed Verification */}
           <button
             type="button"
             onClick={() => setActiveFilter('FAILED_VERIFICATION')}
-            className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+            className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
               activeFilter === 'FAILED_VERIFICATION'
-                ? 'bg-rose-50/60 border-rose-400 shadow-2xs ring-1 ring-rose-400'
-                : 'bg-white border-slate-200 hover:border-rose-200'
+                ? 'bg-slate-50 border-slate-900 ring-1 ring-slate-900'
+                : 'bg-white border-slate-200 hover:border-slate-300'
             }`}
           >
-            <div className="flex items-center justify-between text-xs text-rose-700 mb-1 font-medium">
-              <span>Failed Checks</span>
-              <span className="material-symbols-outlined text-base text-rose-600">cancel</span>
-            </div>
-            <div className="text-xl font-bold text-rose-700">{stats.failed}</div>
-            <div className="text-[11px] text-slate-400 mt-0.5">Vulnerability persisted</div>
+            <div className="text-xs text-slate-500 font-medium">Failed Checks</div>
+            <div className="text-2xl font-bold text-slate-900 mt-1">{stats.failed}</div>
+            <div className="text-[11px] text-slate-400 mt-0.5">Issue still present</div>
           </button>
 
           {/* Inconclusive */}
           <button
             type="button"
             onClick={() => setActiveFilter('INCONCLUSIVE')}
-            className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+            className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
               activeFilter === 'INCONCLUSIVE'
-                ? 'bg-amber-50/60 border-amber-400 shadow-2xs ring-1 ring-amber-400'
-                : 'bg-white border-slate-200 hover:border-amber-200'
+                ? 'bg-slate-50 border-slate-900 ring-1 ring-slate-900'
+                : 'bg-white border-slate-200 hover:border-slate-300'
             }`}
           >
-            <div className="flex items-center justify-between text-xs text-amber-700 mb-1 font-medium">
-              <span>Inconclusive</span>
-              <span className="material-symbols-outlined text-base text-amber-600">help_outline</span>
-            </div>
-            <div className="text-xl font-bold text-amber-700">{stats.inconclusive}</div>
-            <div className="text-[11px] text-slate-400 mt-0.5">Timeout or path issues</div>
+            <div className="text-xs text-slate-500 font-medium">Inconclusive</div>
+            <div className="text-2xl font-bold text-slate-900 mt-1">{stats.inconclusive}</div>
+            <div className="text-[11px] text-slate-400 mt-0.5">Needs manual check</div>
           </button>
         </div>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="px-4 lg:px-8 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="px-6 lg:px-8 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         {/* Status Filter Segment */}
         <div className="inline-flex p-0.5 rounded-lg bg-slate-200/70 border border-slate-200 self-start">
           <button
@@ -230,38 +214,35 @@ export const FixVerificationScreen: React.FC<FixVerificationScreenProps> = ({
           <button
             type="button"
             onClick={() => setActiveFilter('VERIFIED_AGAINST_DEFINED_CHECKS')}
-            className={`px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer ${
               activeFilter === 'VERIFIED_AGAINST_DEFINED_CHECKS'
                 ? 'bg-white text-slate-900 shadow-2xs font-semibold'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-            <span>Verified ({stats.verified})</span>
+            Verified ({stats.verified})
           </button>
           <button
             type="button"
             onClick={() => setActiveFilter('FAILED_VERIFICATION')}
-            className={`px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer ${
               activeFilter === 'FAILED_VERIFICATION'
                 ? 'bg-white text-slate-900 shadow-2xs font-semibold'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
-            <span>Failed ({stats.failed})</span>
+            Failed ({stats.failed})
           </button>
           <button
             type="button"
             onClick={() => setActiveFilter('INCONCLUSIVE')}
-            className={`px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer ${
               activeFilter === 'INCONCLUSIVE'
                 ? 'bg-white text-slate-900 shadow-2xs font-semibold'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-            <span>Inconclusive ({stats.inconclusive})</span>
+            Inconclusive ({stats.inconclusive})
           </button>
         </div>
 
@@ -305,15 +286,12 @@ export const FixVerificationScreen: React.FC<FixVerificationScreenProps> = ({
       </div>
 
       {/* Main Content Area */}
-      <div className="px-4 lg:px-8 py-5">
+      <div className="px-6 lg:px-8 py-5">
         {/* Results Banner */}
         <div className="flex items-center justify-between text-xs text-slate-500 mb-3">
           <span>
             Showing <strong className="text-slate-800">{filteredRuns.length}</strong> of{' '}
-            <strong className="text-slate-800">{stats.total}</strong> verification runs
-          </span>
-          <span className="text-slate-400 hidden sm:inline">
-            Ephemeral workspaces with isolated environments
+            <strong className="text-slate-800">{stats.total}</strong> runs
           </span>
         </div>
 
@@ -321,11 +299,11 @@ export const FixVerificationScreen: React.FC<FixVerificationScreenProps> = ({
         {filteredRuns.length === 0 ? (
           <EmptyState
             icon="verified_user"
-            title={stats.total === 0 ? 'No verification runs recorded yet' : 'No verification runs match your filters'}
+            title={stats.total === 0 ? 'No verification runs yet' : 'No runs match your filters'}
             description={
               stats.total === 0
-                ? 'Select a security finding and trigger a verification run to validate candidate patches against defined scanner gates and automated tests.'
-                : 'Try adjusting your search query or status filter to see other verification runs.'
+                ? 'Select a finding and run fix verification to test a solution safely.'
+                : 'Try adjusting your search or filter to see other runs.'
             }
             actionLabel={stats.total === 0 ? 'Trigger Fix Verification' : 'Reset Filters'}
             onAction={

@@ -252,7 +252,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                 {findings.length} total findings
               </span>
             </div>
-            <pre className="p-3.5 rounded-lg bg-slate-900 text-slate-200 font-mono text-[11px] overflow-x-auto max-h-40 border border-slate-800 shadow-inner">
+            <pre className="p-3.5 rounded-lg bg-slate-50 text-slate-800 font-mono text-[11px] overflow-x-auto max-h-40 border border-slate-200">
               {format === 'sarif'
                 ? JSON.stringify(sarifData, null, 2)
                 : format === 'json'

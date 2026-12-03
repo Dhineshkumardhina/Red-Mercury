@@ -539,18 +539,18 @@ export const RepositoriesPage: React.FC = () => {
   return (
     <div className="flex flex-col w-full pb-16 font-sans">
       {/* Page Header */}
-      <div className="px-6 lg:px-8 py-5 bg-white border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="px-6 lg:px-8 py-4 bg-white border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-xl font-bold text-slate-900 tracking-tight">
+            <h1 className="text-lg font-semibold text-slate-900 tracking-tight">
               Repositories
             </h1>
             <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-medium border border-slate-200">
-              {combinedRepos.length} connected
+              {combinedRepos.length}
             </span>
           </div>
-          <p className="text-xs text-slate-500 mt-1">
-            Source code repositories monitored for vulnerabilities, code health, and branch protection.
+          <p className="text-xs text-slate-500 mt-0.5">
+            Upload or connect projects to scan for security issues.
           </p>
         </div>
 
@@ -574,58 +574,58 @@ export const RepositoriesPage: React.FC = () => {
 
       {/* Main Container */}
       <div className="px-6 lg:px-8 py-6 space-y-5">
-        {/* KPI Metric Summary Strip */}
+        {/* Clean Monochromatic Summary Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="bg-white rounded-xl p-4 border border-slate-200/80 shadow-2xs flex items-center justify-between">
+          <div className="bg-white rounded-xl p-4 border border-slate-200 flex items-center justify-between">
             <div>
-              <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">
-                Total Monitored
+              <span className="text-xs font-medium text-slate-500 block">
+                Total Projects
               </span>
-              <span className="text-2xl font-semibold text-slate-900 tracking-tight mt-1 block">
+              <span className="text-2xl font-bold text-slate-900 tracking-tight mt-1 block">
                 {stats.total}
               </span>
-              <span className="text-xs text-slate-500 mt-0.5 block">Active source codebases</span>
+              <span className="text-xs text-slate-400 mt-0.5 block">Uploaded or connected</span>
             </div>
             <div className="p-2.5 rounded-lg bg-slate-100 text-slate-700">
               <FolderGit2 className="w-5 h-5" />
             </div>
           </div>
 
-          <div className="bg-white rounded-xl p-4 border border-slate-200/80 shadow-2xs flex items-center justify-between">
+          <div className="bg-white rounded-xl p-4 border border-slate-200 flex items-center justify-between">
             <div>
-              <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">
-                Secure Codebases
+              <span className="text-xs font-medium text-slate-500 block">
+                Safe Projects
               </span>
-              <span className="text-2xl font-semibold text-emerald-600 tracking-tight mt-1 block">
+              <span className="text-2xl font-bold text-slate-900 tracking-tight mt-1 block">
                 {stats.secure}
               </span>
-              <span className="text-xs text-emerald-600 mt-0.5 block">Zero critical or high findings</span>
+              <span className="text-xs text-slate-400 mt-0.5 block">No high or critical issues</span>
             </div>
-            <div className="p-2.5 rounded-lg bg-emerald-50 text-emerald-600 border border-emerald-100">
+            <div className="p-2.5 rounded-lg bg-slate-100 text-slate-700">
               <ShieldCheck className="w-5 h-5" />
             </div>
           </div>
 
-          <div className="bg-white rounded-xl p-4 border border-slate-200/80 shadow-2xs flex items-center justify-between">
+          <div className="bg-white rounded-xl p-4 border border-slate-200 flex items-center justify-between">
             <div>
-              <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">
-                Attention Required
+              <span className="text-xs font-medium text-slate-500 block">
+                Needs Attention
               </span>
-              <span className="text-2xl font-semibold text-rose-600 tracking-tight mt-1 block">
+              <span className="text-2xl font-bold text-slate-900 tracking-tight mt-1 block">
                 {stats.vulnerable + stats.atRisk}
               </span>
-              <span className="text-xs text-rose-600 mt-0.5 block">
-                {stats.vulnerable} vulnerable • {stats.atRisk} at-risk
+              <span className="text-xs text-slate-400 mt-0.5 block">
+                Projects with open issues
               </span>
             </div>
-            <div className="p-2.5 rounded-lg bg-rose-50 text-rose-600 border border-rose-100">
+            <div className="p-2.5 rounded-lg bg-slate-100 text-slate-700">
               <AlertTriangle className="w-5 h-5" />
             </div>
           </div>
         </div>
 
         {/* Filter and View Controls Strip */}
-        <div className="bg-white rounded-xl border border-slate-200/80 shadow-2xs p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="bg-white rounded-xl border border-slate-200 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3 flex-1 flex-wrap">
             {/* Search Input */}
             <div className="relative flex-1 min-w-[220px] max-w-sm">
@@ -644,9 +644,9 @@ export const RepositoriesPage: React.FC = () => {
               {(
                 [
                   { key: 'all', label: 'All', count: stats.total },
-                  { key: 'secure', label: 'Secure', count: stats.secure },
+                  { key: 'secure', label: 'Safe', count: stats.secure },
                   { key: 'at-risk', label: 'At Risk', count: stats.atRisk },
-                  { key: 'vulnerable', label: 'Vulnerable', count: stats.vulnerable },
+                  { key: 'vulnerable', label: 'Needs Fix', count: stats.vulnerable },
                 ] as const
               ).map(f => (
                 <button
@@ -655,7 +655,7 @@ export const RepositoriesPage: React.FC = () => {
                   onClick={() => setHealthFilter(f.key)}
                   className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors border flex items-center gap-1.5 cursor-pointer ${
                     healthFilter === f.key
-                      ? 'bg-slate-900 text-white border-slate-900 shadow-2xs'
+                      ? 'bg-slate-900 text-white border-slate-900'
                       : 'bg-white text-slate-600 hover:text-slate-900 border-slate-200 hover:bg-slate-50'
                   }`}
                 >
@@ -724,230 +724,192 @@ export const RepositoriesPage: React.FC = () => {
             }}
           />
         ) : viewType === 'table' ? (
-          /* Table View */
-          <div className="bg-white border border-slate-200 rounded-xl shadow-2xs overflow-hidden">
+          /* Clean 4-Column Table View */
+          <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
             <div className="overflow-x-auto w-full">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase text-slate-500 tracking-wider">
-                    <th className="py-3 px-4 font-semibold">Repository</th>
+                    <th className="py-3 px-4 font-semibold">Project</th>
                     <th className="py-3 px-4 font-semibold">Status</th>
-                    <th className="py-3 px-4 font-semibold">Branch</th>
-                    <th className="py-3 px-4 font-semibold">Open Findings</th>
-                    <th className="py-3 px-4 font-semibold">Health Score</th>
-                    <th className="py-3 px-4 font-semibold">Source</th>
+                    <th className="py-3 px-4 font-semibold">Health</th>
                     <th className="py-3 px-4 font-semibold text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {filteredRepos.map(repo => (
-                    <tr
-                      key={repo.id}
-                      onClick={() => navigate(`/repositories/${repo.id}`)}
-                      className="hover:bg-slate-50/70 transition-colors cursor-pointer group"
-                    >
-                      {/* Name & Language */}
-                      <td className="py-3 px-4">
-                        <div className="flex items-center gap-2.5">
-                          <div className="p-1.5 rounded-md bg-slate-100 text-slate-600 group-hover:text-blue-600 group-hover:bg-blue-50 transition-colors shrink-0">
-                            <FolderGit2 className="w-4 h-4" />
-                          </div>
-                          <div>
-                            <span className="font-semibold text-slate-900 group-hover:text-blue-600 transition-colors block">
-                              {repo.name}
-                            </span>
-                            <div className="flex items-center gap-1.5 text-[11px] text-slate-500 mt-0.5">
-                              <span>{repo.language}</span>
-                              {repo.fileCount !== undefined && repo.fileCount > 0 && (
-                                <>
-                                  <span>•</span>
-                                  <span>{repo.fileCount} files</span>
-                                </>
-                              )}
-                              {repo.totalBytes !== undefined && repo.totalBytes > 0 && (
-                                <>
-                                  <span>•</span>
-                                  <span>{formatFileSize(repo.totalBytes)}</span>
-                                </>
-                              )}
+                  {filteredRepos.map(repo => {
+                    const totalOpen = repo.findings.critical + repo.findings.high;
+                    return (
+                      <tr
+                        key={repo.id}
+                        onClick={() => navigate(`/repositories/${repo.id}`)}
+                        className="hover:bg-slate-50/70 transition-colors cursor-pointer group"
+                      >
+                        {/* Project Name & Info */}
+                        <td className="py-3.5 px-4">
+                          <div className="flex items-center gap-3">
+                            <div className="p-2 rounded-lg bg-slate-100 text-slate-600 shrink-0">
+                              <FolderGit2 className="w-4 h-4" />
+                            </div>
+                            <div>
+                              <span className="font-semibold text-slate-900 text-sm block">
+                                {repo.name}
+                              </span>
+                              <div className="flex items-center gap-1.5 text-[11px] text-slate-500 mt-0.5">
+                                <span>{repo.language}</span>
+                                {repo.fileCount !== undefined && repo.fileCount > 0 && (
+                                  <>
+                                    <span>•</span>
+                                    <span>{repo.fileCount} files</span>
+                                  </>
+                                )}
+                                {repo.totalBytes !== undefined && repo.totalBytes > 0 && (
+                                  <>
+                                    <span>•</span>
+                                    <span>{formatFileSize(repo.totalBytes)}</span>
+                                  </>
+                                )}
+                              </div>
                             </div>
                           </div>
-                        </div>
-                      </td>
+                        </td>
 
-                      {/* Status */}
-                      <td className="py-3 px-4">
-                        <ScanStatusIndicator status={repo.health} />
-                      </td>
-
-                      {/* Branch */}
-                      <td className="py-3 px-4">
-                        <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200">
-                          <GitBranch className="w-3 h-3 text-slate-500" />
-                          <span>{repo.branch}</span>
-                        </span>
-                      </td>
-
-                      {/* Open Findings */}
-                      <td className="py-3 px-4">
-                        <div className="flex items-center gap-1.5 text-[11px]">
-                          {repo.findings.critical > 0 && (
-                            <span className="px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 font-semibold border border-rose-200">
-                              {repo.findings.critical} Crit
+                        {/* Plain-English Status */}
+                        <td className="py-3.5 px-4">
+                          {totalOpen > 0 ? (
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-slate-900 text-white text-[11px] font-medium">
+                              {totalOpen} {totalOpen === 1 ? 'Issue' : 'Issues'}
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-medium">
+                              Safe
                             </span>
                           )}
-                          {repo.findings.high > 0 && (
-                            <span className="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 font-medium border border-amber-200">
-                              {repo.findings.high} High
-                            </span>
-                          )}
-                          {repo.findings.critical === 0 && repo.findings.high === 0 && (
-                            <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-medium border border-emerald-200">
-                              Clean
-                            </span>
-                          )}
-                        </div>
-                      </td>
+                        </td>
 
-                      {/* Health Score */}
-                      <td className="py-3 px-4">
-                        <div className="flex items-center gap-2">
-                          <div className="w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                            <div
-                              className={`h-full rounded-full ${
-                                repo.coverage >= 90
-                                  ? 'bg-emerald-500'
-                                  : repo.coverage >= 70
-                                  ? 'bg-amber-500'
-                                  : 'bg-rose-500'
-                              }`}
-                              style={{ width: `${repo.coverage}%` }}
-                            />
+                        {/* Monochromatic Health Bar */}
+                        <td className="py-3.5 px-4">
+                          <div className="flex items-center gap-2.5">
+                            <div className="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                              <div
+                                className="h-full rounded-full bg-slate-900"
+                                style={{ width: `${repo.coverage}%` }}
+                              />
+                            </div>
+                            <span className="text-xs font-semibold text-slate-700 tabular-nums">
+                              {repo.coverage}%
+                            </span>
                           </div>
-                          <span className="text-xs font-semibold text-slate-700">
-                            {repo.coverage}%
-                          </span>
-                        </div>
-                      </td>
+                        </td>
 
-                      {/* Source */}
-                      <td className="py-3 px-4">
-                        <span className="text-[11px] text-slate-500 px-2 py-0.5 rounded bg-slate-50 border border-slate-200">
-                          {repo.engine}
-                        </span>
-                      </td>
-
-                      {/* Actions */}
-                      <td className="py-3 px-4 text-right" onClick={e => e.stopPropagation()}>
-                        <div className="flex items-center justify-end gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() => setScanModalTarget({ id: repo.id, name: repo.name })}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-50 border border-slate-200 rounded-md transition-colors cursor-pointer shadow-2xs"
-                            title="Run Security Scan"
-                          >
-                            <Play className="w-3 h-3 text-slate-500 fill-current" />
-                            <span>Scan</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => navigate(`/repositories/${repo.id}`)}
-                            className="p-1 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded transition-colors cursor-pointer"
-                            title="Inspect details"
-                          >
-                            <ChevronRight className="w-4 h-4" />
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
+                        {/* Actions */}
+                        <td className="py-3.5 px-4 text-right" onClick={e => e.stopPropagation()}>
+                          <div className="flex items-center justify-end gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => setScanModalTarget({ id: repo.id, name: repo.name })}
+                              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-50 border border-slate-200 rounded-md transition-colors cursor-pointer"
+                              title="Run Security Scan"
+                            >
+                              <Play className="w-3 h-3 text-slate-500 fill-current" />
+                              <span>Scan</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => navigate(`/repositories/${repo.id}`)}
+                              className="p-1 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded transition-colors cursor-pointer"
+                              title="Open project"
+                            >
+                              <ChevronRight className="w-4 h-4" />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
           </div>
         ) : (
-          /* Cards View */
+          /* Clean Monochromatic Cards View */
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filteredRepos.map(repo => (
-              <div
-                key={repo.id}
-                onClick={() => navigate(`/repositories/${repo.id}`)}
-                className="p-4 rounded-xl bg-white border border-slate-200 hover:border-slate-300 hover:shadow-xs transition-all cursor-pointer flex flex-col justify-between group"
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-2 mb-2.5">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="p-1.5 rounded-md bg-slate-100 text-slate-600 group-hover:text-blue-600 group-hover:bg-blue-50 transition-colors shrink-0">
-                        <FolderGit2 className="w-4 h-4" />
+            {filteredRepos.map(repo => {
+              const totalOpen = repo.findings.critical + repo.findings.high;
+              return (
+                <div
+                  key={repo.id}
+                  onClick={() => navigate(`/repositories/${repo.id}`)}
+                  className="p-4 rounded-xl bg-white border border-slate-200 hover:border-slate-300 transition-all cursor-pointer flex flex-col justify-between group"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-2 mb-2.5">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="p-1.5 rounded-md bg-slate-100 text-slate-600 shrink-0">
+                          <FolderGit2 className="w-4 h-4" />
+                        </div>
+                        <h3 className="font-semibold text-slate-900 text-sm truncate" title={repo.name}>
+                          {repo.name}
+                        </h3>
                       </div>
-                      <h3 className="font-semibold text-slate-900 text-sm truncate" title={repo.name}>
-                        {repo.name}
-                      </h3>
+                      {totalOpen > 0 ? (
+                        <span className="px-2 py-0.5 rounded-md bg-slate-900 text-white text-[11px] font-medium shrink-0">
+                          {totalOpen} {totalOpen === 1 ? 'Issue' : 'Issues'}
+                        </span>
+                      ) : (
+                        <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-medium shrink-0">
+                          Safe
+                        </span>
+                      )}
                     </div>
-                    <ScanStatusIndicator status={repo.health} />
+
+                    <div className="flex items-center gap-2 text-[11px] text-slate-500 mb-3">
+                      <span>{repo.language}</span>
+                      {repo.fileCount !== undefined && repo.fileCount > 0 && (
+                        <>
+                          <span>•</span>
+                          <span>{repo.fileCount} files</span>
+                        </>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-2 mb-2">
+                      <div className="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-slate-900"
+                          style={{ width: `${repo.coverage}%` }}
+                        />
+                      </div>
+                      <span className="text-xs font-semibold text-slate-700">
+                        {repo.coverage}%
+                      </span>
+                    </div>
                   </div>
 
-                  <div className="flex items-center gap-2 text-[11px] text-slate-500 mb-3">
-                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">
-                      <GitBranch className="w-3 h-3 text-slate-400" />
-                      <span>{repo.branch}</span>
+                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between mt-3">
+                    <span className="text-xs text-slate-500">
+                      {repo.engine}
                     </span>
-                    <span>•</span>
-                    <span>{repo.language}</span>
-                    {repo.fileCount !== undefined && repo.fileCount > 0 && (
-                      <>
-                        <span>•</span>
-                        <span>{repo.fileCount} files</span>
-                      </>
-                    )}
-                  </div>
-
-                  <div className="flex items-center gap-2 mb-2">
-                    <div className="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                      <div
-                        className={`h-full rounded-full ${
-                          repo.coverage >= 90
-                            ? 'bg-emerald-500'
-                            : repo.coverage >= 70
-                            ? 'bg-amber-500'
-                            : 'bg-rose-500'
-                        }`}
-                        style={{ width: `${repo.coverage}%` }}
-                      />
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={e => {
+                          e.stopPropagation();
+                          setScanModalTarget({ id: repo.id, name: repo.name });
+                        }}
+                        className="px-2.5 py-1 text-xs font-medium text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-50 border border-slate-200 rounded transition-colors cursor-pointer"
+                      >
+                        Scan
+                      </button>
+                      <span className="text-xs font-medium text-slate-900 group-hover:underline flex items-center gap-0.5">
+                        <span>Open</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </span>
                     </div>
-                    <span className="text-xs font-semibold text-slate-700">
-                      {repo.coverage}% health
-                    </span>
                   </div>
                 </div>
-
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between mt-3">
-                  <div className="flex items-center gap-1.5 text-xs">
-                    {repo.findings.critical > 0 ? (
-                      <span className="text-rose-600 font-semibold">{repo.findings.critical} Critical</span>
-                    ) : (
-                      <span className="text-emerald-600 font-medium">0 Critical</span>
-                    )}
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={e => {
-                        e.stopPropagation();
-                        setScanModalTarget({ id: repo.id, name: repo.name });
-                      }}
-                      className="px-2 py-0.5 text-xs font-medium text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-50 border border-slate-200 rounded transition-colors"
-                    >
-                      Scan
-                    </button>
-                    <span className="text-xs font-medium text-blue-600 group-hover:underline flex items-center gap-0.5">
-                      <span>Inspect</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </span>
-                  </div>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>
@@ -1521,13 +1483,13 @@ export const RepositoriesPage: React.FC = () => {
                               </button>
                             </div>
 
-                            {/* Exploited Code Excerpt Block - Clean Dark Slate */}
-                            <div className="p-3 rounded-lg bg-slate-900 font-mono text-xs text-slate-200 overflow-x-auto">
-                              <div className="text-[10px] uppercase text-slate-400 font-sans font-semibold tracking-wider mb-1 flex items-center gap-1">
+                            {/* Exploited Code Excerpt Block - White Theme */}
+                            <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 font-mono text-xs text-slate-900 overflow-x-auto">
+                              <div className="text-[10px] uppercase text-slate-500 font-sans font-semibold tracking-wider mb-1 flex items-center gap-1">
                                 <Code className="w-3 h-3" />
                                 <span>Code Location ({f.file_path}:{f.line_number})</span>
                               </div>
-                              <code className="text-slate-100 block whitespace-pre">
+                              <code className="text-slate-900 block whitespace-pre">
                                 {f.code_excerpt || f.title}
                               </code>
                             </div>

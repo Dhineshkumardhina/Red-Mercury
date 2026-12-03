@@ -90,7 +90,7 @@ export const EvidencePayloadModal: React.FC<EvidencePayloadModalProps> = ({ evid
                 {evidence.provenance.toUpperCase()}
               </span>
             </div>
-            <pre className="p-4 bg-slate-900 text-slate-100 rounded-xl font-mono text-xs overflow-x-auto whitespace-pre leading-relaxed max-h-72 shadow-inner border border-slate-800">
+            <pre className="p-4 bg-slate-50 text-slate-900 rounded-xl font-mono text-xs overflow-x-auto whitespace-pre leading-relaxed max-h-72 border border-slate-200">
               {evidence.sanitized_payload}
             </pre>
           </div>

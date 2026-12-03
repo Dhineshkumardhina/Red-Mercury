@@ -367,7 +367,7 @@ export const NewVerificationModal: React.FC<NewVerificationModalProps> = ({
                 setPatchDiff(e.target.value);
                 setValidationResult(null);
               }}
-              className="w-full px-3 py-2.5 font-mono text-xs bg-slate-900 text-slate-100 border border-slate-800 rounded-xl focus:border-slate-400 focus:outline-hidden shadow-inner leading-relaxed"
+              className="w-full px-3 py-2.5 font-mono text-xs bg-slate-50 text-slate-900 border border-slate-200 rounded-xl focus:border-slate-400 focus:outline-hidden leading-relaxed"
               placeholder="--- a/path/to/file.py&#10;+++ b/path/to/file.py&#10;@@ -1,3 +1,3 @@"
             />
           </div>

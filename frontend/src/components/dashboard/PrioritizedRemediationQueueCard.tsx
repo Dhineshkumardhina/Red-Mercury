@@ -10,17 +10,17 @@ interface PrioritizedRemediationQueueCardProps {
 }
 
 const PRIORITY_STYLES: Record<string, string> = {
-  CRITICAL: 'text-rose-700 bg-rose-50 border-rose-200',
-  HIGH: 'text-amber-700 bg-amber-50 border-amber-200',
-  MEDIUM: 'text-blue-700 bg-blue-50 border-blue-200',
-  LOW: 'text-slate-600 bg-slate-50 border-slate-200',
+  CRITICAL: 'bg-slate-900 text-white border-slate-900',
+  HIGH: 'bg-slate-200 text-slate-900 border-slate-300',
+  MEDIUM: 'bg-slate-100 text-slate-700 border-slate-200',
+  LOW: 'bg-white text-slate-600 border-slate-200',
 };
 
 const STATUS_LABELS: Record<string, string> = {
-  VERIFIED_FIX_READY: 'Patch verified',
+  VERIFIED_FIX_READY: 'Fixed',
   PATCH_PENDING_REVIEW: 'Pending review',
-  PATCH_FAILED_TESTS: 'Tests failed',
-  ANALYSIS_AVAILABLE: 'Analyzed',
+  PATCH_FAILED_TESTS: 'Check failed',
+  ANALYSIS_AVAILABLE: 'Needs fix',
 };
 
 export const PrioritizedRemediationQueueCard: React.FC<PrioritizedRemediationQueueCardProps> = ({
@@ -73,17 +73,17 @@ export const PrioritizedRemediationQueueCard: React.FC<PrioritizedRemediationQue
   };
 
   return (
-    <div className="rounded-lg bg-white border border-slate-200 overflow-hidden">
+    <div className="rounded-xl bg-white border border-slate-200 overflow-hidden">
       <div className="px-4 py-3 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div className="flex items-center gap-3">
-          <h2 className="text-sm font-semibold text-slate-900">Remediation Queue</h2>
+        <div className="flex items-center gap-3 flex-wrap">
+          <h2 className="text-sm font-semibold text-slate-900">Issues to Fix</h2>
           <div className="flex items-center gap-1">
             {(['all', 'critical', 'high', 'medium', 'low'] as const).map(level => (
               <button
                 key={level}
                 type="button"
                 onClick={() => setSelectedPriority(level)}
-                className={`px-2 py-0.5 text-xs rounded capitalize cursor-pointer transition-colors ${
+                className={`px-2 py-0.5 text-xs rounded-md capitalize cursor-pointer transition-colors ${
                   selectedPriority === level
                     ? 'bg-slate-900 text-white font-medium'
                     : 'text-slate-600 hover:bg-slate-100'
@@ -100,7 +100,7 @@ export const PrioritizedRemediationQueueCard: React.FC<PrioritizedRemediationQue
           onClick={() => navigate('/findings')}
           className="text-xs text-slate-600 hover:text-slate-900 font-medium cursor-pointer self-start sm:self-auto"
         >
-          All findings
+          View all
         </button>
       </div>
 
@@ -108,10 +108,10 @@ export const PrioritizedRemediationQueueCard: React.FC<PrioritizedRemediationQue
         <table className="w-full text-left border-collapse text-xs">
           <thead>
             <tr className="bg-slate-50 border-b border-slate-200 text-slate-500">
-              <th className="py-2 px-4 font-medium w-24">Severity</th>
-              <th className="py-2 px-4 font-medium">Finding</th>
-              <th className="py-2 px-4 font-medium w-36">Status</th>
-              <th className="py-2 px-4 font-medium w-28 text-right">Action</th>
+              <th className="py-2 px-4 font-medium w-24">Priority</th>
+              <th className="py-2 px-4 font-medium">Issue</th>
+              <th className="py-2 px-4 font-medium w-32">Status</th>
+              <th className="py-2 px-4 font-medium w-24 text-right">Action</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
@@ -124,7 +124,7 @@ export const PrioritizedRemediationQueueCard: React.FC<PrioritizedRemediationQue
             ) : filteredItems.length === 0 ? (
               <tr>
                 <td colSpan={4} className="py-6 text-center text-slate-500">
-                  No open items in queue.
+                  No open issues found. Your projects are clean.
                 </td>
               </tr>
             ) : (
@@ -138,11 +138,11 @@ export const PrioritizedRemediationQueueCard: React.FC<PrioritizedRemediationQue
                   >
                     <td className="py-2.5 px-4">
                       <span
-                        className={`inline-block px-1.5 py-0.5 rounded text-[11px] font-medium border ${
+                        className={`inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold border capitalize ${
                           PRIORITY_STYLES[priority] || PRIORITY_STYLES.LOW
                         }`}
                       >
-                        {priority}
+                        {priority.toLowerCase()}
                       </span>
                     </td>
                     <td className="py-2.5 px-4">
@@ -154,7 +154,7 @@ export const PrioritizedRemediationQueueCard: React.FC<PrioritizedRemediationQue
                       </div>
                     </td>
                     <td className="py-2.5 px-4 text-slate-600">
-                      {STATUS_LABELS[item.remediation_status] || 'Needs triage'}
+                      {STATUS_LABELS[item.remediation_status] || 'Needs fix'}
                     </td>
                     <td className="py-2.5 px-4 text-right" onClick={e => e.stopPropagation()}>
                       {item.linkage?.patch_proposal_id && onOpenDiffModal ? (
@@ -175,7 +175,7 @@ export const PrioritizedRemediationQueueCard: React.FC<PrioritizedRemediationQue
                               timestamp: 'Just now',
                             })
                           }
-                          className="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 text-white rounded text-xs font-medium cursor-pointer"
+                          className="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 text-white rounded-md text-xs font-medium cursor-pointer"
                         >
                           Review
                         </button>
@@ -183,7 +183,7 @@ export const PrioritizedRemediationQueueCard: React.FC<PrioritizedRemediationQue
                         <button
                           type="button"
                           onClick={() => handleRowClick(item.finding_id)}
-                          className="px-2.5 py-1 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 rounded text-xs font-medium cursor-pointer"
+                          className="px-2.5 py-1 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 rounded-md text-xs font-medium cursor-pointer"
                         >
                           Open
                         </button>

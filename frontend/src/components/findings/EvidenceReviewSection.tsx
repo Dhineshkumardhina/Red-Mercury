@@ -311,7 +311,7 @@ export const EvidenceReviewSection: React.FC<EvidenceReviewSectionProps> = ({
                     {validation.is_context_truncated ? ' (Truncated)' : ''}
                   </span>
                 </div>
-                <div className="p-3.5 bg-slate-900 text-slate-200 rounded-lg font-mono text-xs overflow-x-auto leading-relaxed">
+                <div className="p-3.5 bg-slate-50 border border-slate-200 text-slate-900 rounded-lg font-mono text-xs overflow-x-auto leading-relaxed">
                   <pre className="whitespace-pre">{validation.code_excerpt_inspected}</pre>
                 </div>
               </div>
@@ -340,7 +340,7 @@ export const EvidenceReviewSection: React.FC<EvidenceReviewSectionProps> = ({
                         </div>
                         <p className="text-slate-700">{item.description}</p>
                         {item.code_snippet && (
-                          <div className="p-1.5 bg-slate-900 text-slate-100 rounded text-[11px] font-mono overflow-x-auto">
+                          <div className="p-1.5 bg-slate-50 border border-slate-200 text-slate-900 rounded text-[11px] font-mono overflow-x-auto">
                             <code>{item.code_snippet}</code>
                           </div>
                         )}
@@ -371,7 +371,7 @@ export const EvidenceReviewSection: React.FC<EvidenceReviewSectionProps> = ({
                         </div>
                         <p className="text-slate-700">{item.description}</p>
                         {item.code_snippet && (
-                          <div className="p-1.5 bg-slate-900 text-slate-100 rounded text-[11px] font-mono overflow-x-auto">
+                          <div className="p-1.5 bg-slate-50 border border-slate-200 text-slate-900 rounded text-[11px] font-mono overflow-x-auto">
                             <code>{item.code_snippet}</code>
                           </div>
                         )}

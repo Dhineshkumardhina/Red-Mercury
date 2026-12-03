@@ -59,30 +59,26 @@ export const EvidenceCenterScreen: React.FC<EvidenceCenterScreenProps> = ({
     switch (provenance) {
       case 'scanner_observed':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold">
-            <span className="material-symbols-outlined text-xs text-blue-600">biotech</span>
+          <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 border border-slate-200 text-xs font-medium">
             Scanner Observed
           </span>
         );
       case 'sandbox_observed':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">
-            <span className="material-symbols-outlined text-xs text-emerald-600">shield</span>
+          <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-900 text-white text-xs font-medium">
             Sandbox Observed
           </span>
         );
       case 'ai_generated_commentary':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 text-xs font-medium">
-            <span className="material-symbols-outlined text-xs text-slate-500">auto_awesome</span>
+          <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 text-xs font-medium">
             AI Commentary
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 text-xs font-medium">
-            <span className="material-symbols-outlined text-xs text-slate-500">fact_check</span>
-            {provenance ? provenance.replace('_', ' ') : 'Evidence Artifact'}
+          <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 text-xs font-medium">
+            {provenance ? provenance.replace('_', ' ') : 'Evidence'}
           </span>
         );
     }
@@ -91,19 +87,19 @@ export const EvidenceCenterScreen: React.FC<EvidenceCenterScreenProps> = ({
   return (
     <div className="flex flex-col w-full pb-16 font-sans">
       {/* Header */}
-      <div className="px-4 lg:px-8 py-5 bg-white border-b border-slate-200">
+      <div className="px-6 lg:px-8 py-4 bg-white border-b border-slate-200">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2.5">
-              <h1 className="text-xl font-bold text-slate-900 tracking-tight">
+              <h1 className="text-lg font-semibold text-slate-900 tracking-tight">
                 Evidence Center
               </h1>
-              <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-200">
+              <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-medium border border-slate-200">
                 {stats.total} Artifacts
               </span>
             </div>
-            <p className="text-xs text-slate-500 mt-1">
-              Tamper-evident logs of scanner outputs, compiler AST proofs, and ephemeral verification runs.
+            <p className="text-xs text-slate-500 mt-0.5">
+              Tamper-evident logs of scanner outputs, fix checks, and verification records.
             </p>
           </div>
 
@@ -113,10 +109,9 @@ export const EvidenceCenterScreen: React.FC<EvidenceCenterScreenProps> = ({
               onClick={() => onExportReport('findings', 'markdown')}
               disabled={isExporting || evidenceList.length === 0}
               title={evidenceList.length === 0 ? 'No findings available to export yet.' : 'Export findings as Markdown'}
-              className="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-lg text-xs font-medium shadow-2xs transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+              className="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
             >
-              <span className="material-symbols-outlined text-sm">description</span>
-              <span>Export (MD)</span>
+              <span>Export MD</span>
             </button>
 
             <button
@@ -124,95 +119,77 @@ export const EvidenceCenterScreen: React.FC<EvidenceCenterScreenProps> = ({
               onClick={() => onExportReport('findings', 'json')}
               disabled={isExporting || evidenceList.length === 0}
               title={evidenceList.length === 0 ? 'No findings available to export yet.' : 'Export findings as JSON'}
-              className="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-lg text-xs font-medium shadow-2xs transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+              className="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
             >
-              <span className="material-symbols-outlined text-sm">data_object</span>
-              <span>Export (JSON)</span>
+              <span>Export JSON</span>
             </button>
 
             <button
               type="button"
               onClick={onOpenExportModal}
-              className="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-semibold shadow-2xs transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer"
             >
-              <span className="material-symbols-outlined text-sm">file_download</span>
-              <span>Auditor Bundle (SARIF)</span>
+              <span>Export Report</span>
             </button>
           </div>
         </div>
 
-        {/* Interactive KPI Summary Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
-          {/* Card: Total Artifacts */}
+        {/* Clean Monochromatic Summary Cards */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 mt-5">
           <button
             type="button"
             onClick={() => setSelectedCategory('all')}
-            className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+            className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
               selectedCategory === 'all'
-                ? 'bg-slate-50 border-slate-400 shadow-2xs ring-1 ring-slate-400'
+                ? 'bg-slate-50 border-slate-900 ring-1 ring-slate-900'
                 : 'bg-white border-slate-200 hover:border-slate-300'
             }`}
           >
-            <div className="flex items-center justify-between text-xs text-slate-500 mb-1 font-medium">
-              <span>All Artifacts</span>
-              <span className="material-symbols-outlined text-base text-slate-400">inventory_2</span>
-            </div>
-            <div className="text-xl font-bold text-slate-900">{stats.total}</div>
-            <div className="text-[11px] text-slate-400 mt-0.5">Tamper-evident records</div>
+            <div className="text-xs text-slate-500 font-medium">All Artifacts</div>
+            <div className="text-2xl font-bold text-slate-900 mt-1">{stats.total}</div>
+            <div className="text-[11px] text-slate-400 mt-0.5">Saved records</div>
           </button>
 
-          {/* Card: Scanner Evidence */}
           <button
             type="button"
             onClick={() => setSelectedCategory('scanner_output')}
-            className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+            className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
               selectedCategory === 'scanner_output'
-                ? 'bg-blue-50/60 border-blue-400 shadow-2xs ring-1 ring-blue-400'
-                : 'bg-white border-slate-200 hover:border-blue-200'
+                ? 'bg-slate-50 border-slate-900 ring-1 ring-slate-900'
+                : 'bg-white border-slate-200 hover:border-slate-300'
             }`}
           >
-            <div className="flex items-center justify-between text-xs text-blue-600 mb-1 font-medium">
-              <span>Scanner Evidence</span>
-              <span className="material-symbols-outlined text-base text-blue-500">biotech</span>
-            </div>
-            <div className="text-xl font-bold text-blue-600">{stats.scanner}</div>
-            <div className="text-[11px] text-slate-400 mt-0.5">Static analysis outputs</div>
+            <div className="text-xs text-slate-500 font-medium">Scanner Evidence</div>
+            <div className="text-2xl font-bold text-slate-900 mt-1">{stats.scanner}</div>
+            <div className="text-[11px] text-slate-400 mt-0.5">Scan results</div>
           </button>
 
-          {/* Card: Sandbox Proofs */}
           <button
             type="button"
             onClick={() => setSelectedCategory('test_result')}
-            className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+            className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
               selectedCategory === 'test_result'
-                ? 'bg-emerald-50/60 border-emerald-400 shadow-2xs ring-1 ring-emerald-400'
-                : 'bg-white border-slate-200 hover:border-emerald-200'
+                ? 'bg-slate-50 border-slate-900 ring-1 ring-slate-900'
+                : 'bg-white border-slate-200 hover:border-slate-300'
             }`}
           >
-            <div className="flex items-center justify-between text-xs text-emerald-700 mb-1 font-medium">
-              <span>Sandbox Proofs</span>
-              <span className="material-symbols-outlined text-base text-emerald-600">shield</span>
-            </div>
-            <div className="text-xl font-bold text-emerald-700">{stats.sandbox}</div>
-            <div className="text-[11px] text-slate-400 mt-0.5">Verification test logs</div>
+            <div className="text-xs text-slate-500 font-medium">Sandbox Proofs</div>
+            <div className="text-2xl font-bold text-slate-900 mt-1">{stats.sandbox}</div>
+            <div className="text-[11px] text-slate-400 mt-0.5">Test logs</div>
           </button>
 
-          {/* Card: Patch Diffs */}
           <button
             type="button"
             onClick={() => setSelectedCategory('patch_diff')}
-            className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+            className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
               selectedCategory === 'patch_diff'
-                ? 'bg-purple-50/60 border-purple-400 shadow-2xs ring-1 ring-purple-400'
-                : 'bg-white border-slate-200 hover:border-purple-200'
+                ? 'bg-slate-50 border-slate-900 ring-1 ring-slate-900'
+                : 'bg-white border-slate-200 hover:border-slate-300'
             }`}
           >
-            <div className="flex items-center justify-between text-xs text-purple-700 mb-1 font-medium">
-              <span>Patch Diffs</span>
-              <span className="material-symbols-outlined text-base text-purple-600">difference</span>
-            </div>
-            <div className="text-xl font-bold text-purple-700">{stats.patches}</div>
-            <div className="text-[11px] text-slate-400 mt-0.5">Candidate remediation diffs</div>
+            <div className="text-xs text-slate-500 font-medium">Patch Diffs</div>
+            <div className="text-2xl font-bold text-slate-900 mt-1">{stats.patches}</div>
+            <div className="text-[11px] text-slate-400 mt-0.5">Code fixes</div>
           </button>
         </div>
       </div>
@@ -307,15 +284,12 @@ export const EvidenceCenterScreen: React.FC<EvidenceCenterScreenProps> = ({
       </div>
 
       {/* Main Content Area */}
-      <div className="px-4 lg:px-8 py-5">
+      <div className="px-6 lg:px-8 py-5">
         {/* Results Banner */}
         <div className="flex items-center justify-between text-xs text-slate-500 mb-3">
           <span>
             Showing <strong className="text-slate-800">{filteredEvidence.length}</strong> of{' '}
-            <strong className="text-slate-800">{stats.total}</strong> evidence artifacts
-          </span>
-          <span className="text-slate-400 hidden sm:inline">
-            SHA-256 verifiable • Secrets redacted
+            <strong className="text-slate-800">{stats.total}</strong> records
           </span>
         </div>
 
@@ -323,11 +297,11 @@ export const EvidenceCenterScreen: React.FC<EvidenceCenterScreenProps> = ({
         {filteredEvidence.length === 0 ? (
           <EmptyState
             icon="fact_check"
-            title={stats.total === 0 ? 'No evidence artifacts recorded yet' : 'No evidence matches your filters'}
+            title={stats.total === 0 ? 'No evidence records yet' : 'No records match your filters'}
             description={
               stats.total === 0
-                ? 'Evidence records are generated automatically whenever security scans and fix verifications are executed.'
-                : 'Try clearing your search query or switching categories to find other records.'
+                ? 'Records are saved automatically whenever you scan a project or verify a fix.'
+                : 'Try clearing your search or switching tabs to find other records.'
             }
             actionLabel={stats.total === 0 ? undefined : 'Reset Filters'}
             onAction={

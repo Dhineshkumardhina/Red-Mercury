@@ -191,9 +191,9 @@ def run_security_scan(
             
             # Ensure code_excerpt is populated with actual source code if available
             excerpt_text = f.evidence_reference
-            if not excerpt_text and target_dir and f.file_path:
+            if not excerpt_text and target_path and f.file_path:
                 try:
-                    src_file = Path(target_dir) / f.file_path
+                    src_file = Path(target_path) / f.file_path
                     if src_file.is_file():
                         with open(src_file, "r", encoding="utf-8", errors="ignore") as sfp:
                             s_lines = sfp.readlines()

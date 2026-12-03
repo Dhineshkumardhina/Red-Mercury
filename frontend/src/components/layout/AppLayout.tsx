@@ -141,7 +141,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 antialiased flex flex-col font-sans">
+    <div className="min-h-screen bg-white text-slate-900 antialiased flex flex-col font-sans">
       {/* Mobile Backdrop */}
       {isMobileMenuOpen && (
         <div

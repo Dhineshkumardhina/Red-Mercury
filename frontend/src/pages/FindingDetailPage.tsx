@@ -338,7 +338,7 @@ export const FindingDetailPage: React.FC = () => {
                   Readiness: <strong>{prioritization.remediation_readiness}</strong>
                 </span>
               </div>
-              <div className="bg-slate-900 p-3.5 rounded-lg text-[11px] text-slate-200 font-mono overflow-x-auto shadow-inner">
+              <div className="bg-slate-50 border border-slate-200 p-3.5 rounded-lg text-[11px] text-slate-800 font-mono overflow-x-auto">
                 <pre className="whitespace-pre">{prioritization.remediation_linkage.patch_diff_preview}</pre>
               </div>
             </div>
@@ -367,17 +367,17 @@ export const FindingDetailPage: React.FC = () => {
             <span className="text-xs text-slate-400">Static AST Propagation</span>
           </div>
 
-          <div className="p-4 bg-slate-900 rounded-xl font-mono text-xs text-slate-100 space-y-2.5 shadow-inner">
-            <div className="flex items-center gap-2 text-amber-400">
-              <span className="font-bold px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 text-[10px]">SOURCE</span>
+          <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl font-mono text-xs text-slate-800 space-y-2.5">
+            <div className="flex items-center gap-2 text-slate-900">
+              <span className="font-semibold px-1.5 py-0.5 rounded bg-slate-200 text-slate-800 text-[10px]">SOURCE</span>
               <span>Untrusted user input vector detected at request handler</span>
             </div>
-            <div className="flex items-center gap-2 text-slate-300 pl-4 border-l-2 border-slate-700">
-              <span className="text-slate-500">&darr;</span>
+            <div className="flex items-center gap-2 text-slate-600 pl-4 border-l-2 border-slate-300">
+              <span className="text-slate-400">&darr;</span>
               <span>Parameter interpolated without sanitization in query statement</span>
             </div>
-            <div className="flex items-center gap-2 text-rose-400">
-              <span className="font-bold px-1.5 py-0.5 rounded bg-rose-400/20 text-rose-300 text-[10px]">SINK</span>
+            <div className="flex items-center gap-2 text-slate-900">
+              <span className="font-semibold px-1.5 py-0.5 rounded bg-slate-900 text-white text-[10px]">SINK</span>
               <span>Raw database execution sink reached</span>
             </div>
           </div>
