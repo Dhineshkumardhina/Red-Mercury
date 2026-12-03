@@ -79,7 +79,7 @@ jobs:
         #   CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
         #   CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
         run: |
-          .\node_modules\.bin\electron-builder.cmd --win nsis --x64
+          .\node_modules\.bin\electron-builder.cmd --win nsis --x64 --publish never
 
       - name: "Validate Windows package contents and checksums"
         shell: pwsh
@@ -181,7 +181,7 @@ jobs:
         #   APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
         #   APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
         run: |
-          ./node_modules/.bin/electron-builder --mac dmg zip --x64
+          ./node_modules/.bin/electron-builder --mac dmg zip --x64 --publish never
 
       - name: "Validate macOS bundle contents and checksums"
         run: |
@@ -261,7 +261,7 @@ jobs:
         #   APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
         #   APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
         run: |
-          ./node_modules/.bin/electron-builder --mac dmg zip --arm64
+          ./node_modules/.bin/electron-builder --mac dmg zip --arm64 --publish never
 
       - name: "Validate macOS bundle contents and checksums"
         run: |
