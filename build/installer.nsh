@@ -10,9 +10,3 @@
 !macro customUnInit
   nsExec::ExecToLog 'taskkill /F /IM "Red Mercury.exe" /T'
 !macroend
-
-!macro customRemoveFiles
-  ; Application binaries in $INSTDIR are removed by electron-builder;
-  ; %APPDATA%\Red Mercury (SQLite DB, workspaces, encrypted keys, logs) is preserved by default
-  ; for safe upgrades and audit retention.
-!macroend
