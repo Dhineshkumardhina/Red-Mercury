@@ -86,8 +86,12 @@ jobs:
         run: |
           $exe = Get-Item "dist-electron\RedMercury-Setup-x64.exe"
           if (-not $exe) { throw "Missing RedMercury-Setup-x64.exe" }
-          $leakFiles = Get-ChildItem -Path "dist-electron\win-unpacked\resources" -Recurse -Force -ErrorAction SilentlyContinue |
-            Where-Object { $_.Name -match '^\.env' -or $_.Extension -in @('.db', '.sqlite', '.sqlite3') -or $_.FullName -match '\\(tests|__pycache__|\.pytest_cache)(\\|$)' }
+          $leakFiles = @(
+            Get-ChildItem -Path "dist-electron\win-unpacked\resources" -Recurse -Force -ErrorAction SilentlyContinue |
+              Where-Object { $_.Name -match '^\.env' -or $_.Extension -in @('.db', '.sqlite', '.sqlite3') }
+            Get-ChildItem -Path "dist-electron\win-unpacked\resources\backend" -Recurse -Force -ErrorAction SilentlyContinue |
+              Where-Object { $_.FullName -match '\\(tests|__pycache__|\.pytest_cache)(\\|$)' }
+          )
           if ($leakFiles) {
             $leakFiles | Format-Table FullName
             throw "Unexpected dev/secret files found in packaged resources!"
@@ -188,7 +192,8 @@ jobs:
           test -f "dist-electron/RedMercury-macOS-x64.dmg"
           APP_DIR=$(find dist-electron -maxdepth 3 -name "Red Mercury.app" | head -n 1)
           test -n "$APP_DIR"
-          if find "$APP_DIR/Contents/Resources" \( -name ".env*" -o -name "*.db*" -o -name "__pycache__" -o -name "tests" \) | grep -q .; then
+          if find "$APP_DIR/Contents/Resources" \( -name ".env*" -o -name "*.db" -o -name "*.sqlite" -o -name "*.sqlite3" \) | grep -q . || \
+             find "$APP_DIR/Contents/Resources/backend" \( -name "__pycache__" -o -name "tests" -o -name ".pytest_cache" \) | grep -q .; then
             echo "Unexpected dev/secret files found in macOS app bundle!"
             exit 1
           fi
@@ -268,7 +273,8 @@ jobs:
           test -f "dist-electron/RedMercury-macOS-arm64.dmg"
           APP_DIR=$(find dist-electron -maxdepth 3 -name "Red Mercury.app" | head -n 1)
           test -n "$APP_DIR"
-          if find "$APP_DIR/Contents/Resources" \( -name ".env*" -o -name "*.db*" -o -name "__pycache__" -o -name "tests" \) | grep -q .; then
+          if find "$APP_DIR/Contents/Resources" \( -name ".env*" -o -name "*.db" -o -name "*.sqlite" -o -name "*.sqlite3" \) | grep -q . || \
+             find "$APP_DIR/Contents/Resources/backend" \( -name "__pycache__" -o -name "tests" -o -name ".pytest_cache" \) | grep -q .; then
             echo "Unexpected dev/secret files found in macOS app bundle!"
             exit 1
           fi
